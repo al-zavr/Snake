@@ -1,14 +1,42 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import kotlin.random.Random
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+fun spawnFruit(matrix: Array<CharArray>) {
+    val emptyCells = mutableListOf<Pair<Int, Int>>()
+
+    for (x in matrix.indices) {
+        for (y in matrix[x].indices) {
+            if (matrix[x][y] == ' ') {
+                emptyCells.add(x to y)
+            }
+        }
+    }
+
+    if (emptyCells.isNotEmpty()) {
+        val (x, y) = emptyCells.random()
+        matrix[x][y] = '*'
+    }
+}
+
+fun printField(matrix: Array<CharArray>) {
+    for (i in 0..matrix.lastIndex) {
+        for (j in 0..matrix[i].lastIndex) {
+            if (i == 0 || j == 0 ||i == matrix.lastIndex || j == matrix[i].lastIndex) {
+                print("#")
+            } else {
+                print(matrix[i][j])
+            }
+        }
+        println()
+    }
+}
+
+fun main() {
+    val rows = 20
+    val cols = 30
+    val matrix = Array(rows) { CharArray(cols) { ' ' } }
+    matrix[rows / 2][cols / 2] = 'W'
+
+    while (true) {
+
     }
 }
